@@ -1,6 +1,19 @@
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type MouseEvent } from "react";
 import { ArrowRight, ArrowUp, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+const LINKEDIN_URL = "https://www.linkedin.com/in/vuyelwa-mavuma/";
+
+function openLinkedIn(event: MouseEvent<HTMLAnchorElement>) {
+  event.preventDefault();
+  let opened: Window | null = null;
+  try {
+    opened = window.open(LINKEDIN_URL, "_blank", "noopener,noreferrer");
+  } catch {
+    opened = null;
+  }
+  if (!opened) window.location.href = LINKEDIN_URL;
+}
 
 export function Contact() {
   const [draftOpened, setDraftOpened] = useState(false);
@@ -77,9 +90,6 @@ export function Contact() {
             <Button variant="organic" type="submit" className="contact-submit form-full">
               LET’S CONNECT <ArrowRight />
             </Button>
-            <p className="form-caption form-full">
-              Opens your email app with your message ready to send.
-            </p>
             {draftOpened && (
               <p className="form-status form-full" role="status">
                 Your email draft is ready. Send it from your email app, or email me directly at
@@ -95,9 +105,10 @@ export function Contact() {
           </div>
           <div className="footer-socials">
             <a
-              href="https://www.linkedin.com/in/vuyelwa-mavuma/"
+              href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={openLinkedIn}
               aria-label="Vuyelwa on LinkedIn"
             >
               <Linkedin />
