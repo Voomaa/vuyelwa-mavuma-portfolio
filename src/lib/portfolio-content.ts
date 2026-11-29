@@ -1,23 +1,23 @@
 export const education = [
   {
     institution: "University of South Africa",
-    qualification: "Diploma in Law",
-    status: "Final semester",
+    qualification: "Degree in law",
+    status: "studying",
     completed: false,
   },
   {
     institution: "CityVarsity",
     qualification: "Film and Television Techniques",
-    status: "Creative education",
+    status: "Diploma",
   },
   {
     institution: "SheCodes",
-    qualification: "Junior Developer Certification",
-    status: "Digital development",
+    qualification: "Junior Web Developer",
+    status: "Diploma",
   },
 ];
 
-export const collaborationBrands = ["Brutal Fruit", "Monkey Shoulder", "AstroPay"];
+export const collaborationBrands = ["Brutal Fruit", "Monkey Shoulder", "Ice Tropez", "Shield Deodorant"];
 
 export const services = [
   {

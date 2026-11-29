@@ -33,3 +33,4 @@ use the editor.
 - Keep the portfolio as one page with section anchors; reusable presentation components and browser-safe professional content live outside the route to keep edits focused.
 - Use a validated contact form to compose a mailto draft; clearly state that visitors send it from their email app and never claim automatic delivery.
 - Use global semantic editorial styles and Button variants for the art-directed shapes and controls so the visual language stays consistent.
+- Reference supplied portfolio media through Lovable Assets JSON pointers to keep binaries out of the repository.

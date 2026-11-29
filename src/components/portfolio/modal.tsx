@@ -7,7 +7,7 @@ export interface Detail {
   description: string;
   items?: string[];
   image?: string;
-  sample?: boolean;
+  imageAlt?: string;
 }
 
 export function DetailModal({ detail, onClose }: { detail: Detail | null; onClose: () => void }) {
@@ -30,7 +30,7 @@ export function DetailModal({ detail, onClose }: { detail: Detail | null; onClos
             <img
               className="modal-image"
               src={detail.image}
-              alt="Temporary editorial project imagery"
+              alt={detail.imageAlt ?? detail.title}
               width={1024}
               height={1280}
             />
@@ -48,11 +48,6 @@ export function DetailModal({ detail, onClose }: { detail: Detail | null; onClos
                 </li>
               ))}
             </ul>
-          )}
-          {detail?.sample && (
-            <p className="sample-note">
-              Editorial sample imagery. Original project photographs and details coming soon.
-            </p>
           )}
           <Button variant="editorial" asChild className="mt-6">
             <a href="#contact" onClick={onClose}>

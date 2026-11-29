@@ -15,10 +15,12 @@ import { DrawnArrow, Sparkle, Splash } from "@/components/portfolio/art";
 import { DetailModal, type Detail } from "@/components/portfolio/modal";
 import { Contact } from "@/components/portfolio/contact";
 import { collaborationBrands, education, experience, services } from "@/lib/portfolio-content";
-import portrait from "@/assets/editorial-portrait.jpg";
-import aboutPhoto from "@/assets/editorial-about.jpg";
-import camera from "@/assets/creative-photography.jpg";
-import collaboration from "@/assets/creative-collaborations.jpg";
+import portrait from "@/assets/vuyelwa-portrait.png.asset.json";
+import aboutPhoto from "@/assets/vuyelwa-office.jpg.asset.json";
+import camera from "@/assets/ring-light-photography.jpg.asset.json";
+import collaboration from "@/assets/brutal-fruit-collaboration.jpg.asset.json";
+import groupPhoto from "@/assets/group-modelling.jpg.asset.json";
+import digitalPhoto from "@/assets/white-blazer-portrait.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -53,32 +55,36 @@ const serviceIcons = [Scale, UserRound, Lightbulb];
 const projects = [
   {
     title: "Brand collaborations",
-    category: "Brutal Fruit · Monkey Shoulder · AstroPay",
-    image: collaboration,
+    category: collaborationBrands.join(" · "),
+    image: collaboration.url,
+    imageAlt: "Vuyelwa holding a Brutal Fruit bottle during a brand collaboration",
     description:
-      "A creative background that includes collaborations with Brutal Fruit, Monkey Shoulder and AstroPay. Individual campaign materials and project details will be added here.",
+      "A creative background that includes collaborations with Brutal Fruit, Monkey Shoulder, Ice Tropez and Shield Deodorant.",
     items: collaborationBrands,
   },
   {
     title: "Through my lens",
     category: "Photography & visual storytelling",
-    image: camera,
+    image: camera.url,
+    imageAlt: "Vuyelwa in a black blazer beside a ring light and photography equipment",
     description:
-      "An eye for composition, atmosphere and the stories in everyday details. Original photography and personal projects will be added to this collection.",
+      "An eye for composition, atmosphere and the stories in everyday details.",
   },
   {
     title: "In the frame",
     category: "Modelling & visual campaigns",
-    image: aboutPhoto,
+    image: groupPhoto.url,
+    imageAlt: "A group of women posing together for an outdoor modelling shoot",
     description:
-      "Exploring expression, style and visual storytelling through modelling and creative campaigns. Original photographs and project credits will be added here.",
+      "Exploring expression, style and visual storytelling through modelling and creative campaigns.",
   },
   {
     title: "A digital perspective",
     category: "Content & front-end development",
-    image: portrait,
+    image: digitalPhoto.url,
+    imageAlt: "Portrait of Vuyelwa in a white blazer",
     description:
-      "Where ideas meet digital craft: creative content, social media projects and front-end development. A selection of original digital work will be added here.",
+      "Where ideas meet digital craft: creative content, social media projects and front-end development.",
   },
 ];
 
@@ -102,7 +108,7 @@ function Index() {
   const aboutDetail = {
     title: "A little more about me.",
     description:
-      "My journey brings together an understanding of business operations, communication, visual storytelling and technology. I enjoy creating order, supporting people and bringing ideas to life. As a law student at the University of South Africa, I’m in the final semester of my Diploma in Law. My creative and digital education includes Film and Television Techniques at CityVarsity and a Junior Developer Certification with SheCodes.",
+      "My journey brings together an understanding of business operations, communication, visual storytelling and technology. I enjoy creating order, supporting people and bringing ideas to life. I’m studying for a Degree in law at the University of South Africa. My creative and digital education includes a Diploma in Film and Television Techniques at CityVarsity and a Junior Web Developer Diploma with SheCodes.",
     items: [
       "People-first communication",
       "A thoughtful approach to organisation",
@@ -158,8 +164,8 @@ function Index() {
             <div className="hero-shape" />
             <div className="hero-photo">
               <img
-                src={portrait}
-                alt="Temporary editorial portrait of a woman in a tailored black suit"
+                src={portrait.url}
+                alt="Vuyelwa Mavuma smiling in a tailored black suit"
                 width={1024}
                 height={1280}
                 fetchPriority="high"
@@ -240,8 +246,8 @@ function Index() {
             </svg>
             <div className="about-photo">
               <img
-                src={aboutPhoto}
-                alt="Temporary editorial portrait of a woman holding a laptop"
+                src={aboutPhoto.url}
+                alt="Vuyelwa Mavuma in a black suit in an office"
                 loading="lazy"
                 width={1024}
                 height={1280}
@@ -348,12 +354,12 @@ function Index() {
                 <Button
                   variant="ghost"
                   className="project-button"
-                  onClick={() => setDetail({ ...project, sample: true })}
+                  onClick={() => setDetail(project)}
                 >
                   <div className="project-image">
                     <img
                       src={project.image}
-                      alt={`Editorial sample for ${project.title}`}
+                      alt={project.imageAlt}
                       width={1024}
                       height={1280}
                       loading="lazy"
@@ -368,16 +374,6 @@ function Index() {
               </article>
             ))}
           </div>
-          <div className="brands-row">
-            <span>A few familiar names</span>
-            {collaborationBrands.map((brand) => (
-              <p key={brand}>{brand}</p>
-            ))}
-          </div>
-          <p className="sample-note">
-            Temporary editorial imagery throughout. Personal photographs and original project
-            materials coming soon.
-          </p>
         </section>
         <section id="education" className="education page-width reveal">
           <div className="education-layout">
